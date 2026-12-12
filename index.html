@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+/* Anonymous usage statistics (Microsoft Clarity). Skipped for QA (?qa=1) and local development. */
+(function(c,l,a,r,i,t,y){
+  if(/[?&]qa=1/.test(location.search)||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==="file:")return;
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity", "script", "zrpinyg5z7");
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Operations Research for Beginners · Free video course</title>
+<meta name="description" content="A free video course for complete beginners: learn to turn real decisions into models and find the best plan, step by step, with a practice app for every part.">
+<meta property="og:title" content="Operations Research for Beginners">
+<meta property="og:description" content="Free video course: short videos, every step shown, and a practice app for every part.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://b-jarboui.github.io/or-course-videos/og-cover2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Operations Research for Beginners: free interactive course, 18 units, 73 lessons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://b-jarboui.github.io/or-course-videos/og-cover2.png">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --ink: #eef2ff;
+  --muted: #b2bdd9;
+  --dim: #8a97b8;
+  --cyan: #5ad7e8;
+  --cyan-soft: rgba(90, 215, 232, .12);
+  --cyan-edge: rgba(90, 215, 232, .42);
+  --amber: #fbbf24;
+  --line: #344264;
+  --line-soft: #26314f;
+  --panel: #10172d;
+  --panel2: #151e39;
+  --mono: ui-monospace, Consolas, "Cascadia Mono", Menlo, "Courier New", monospace;
+  --sans: "Segoe UI", Inter, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(60rem 30rem at 10% -8rem, rgba(90, 215, 232, .14), rgba(11, 16, 32, 0) 65%) no-repeat,
+    radial-gradient(45rem 24rem at 100% -4rem, rgba(251, 191, 36, .07), rgba(11, 16, 32, 0) 65%) no-repeat,
+    var(--bg);
+  font: 1rem/1.55 var(--sans);
+  overflow-wrap: break-word;
+}
+a { color: var(--cyan); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.wrap { width: min(100%, 72rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.ic { display: inline-block; flex: none; vertical-align: middle; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.75rem, 4vw, 2.75rem); }
+.brand { display: flex; align-items: center; gap: .65rem; margin: 0; color: var(--cyan); font: 700 .8rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+h1 {
+  max-width: 17ch; margin: 1rem 0 .8rem;
+  font-size: clamp(2.05rem, 1.25rem + 3.8vw, 3.75rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance;
+}
+h1 span { color: var(--cyan); }
+.promise { max-width: 48ch; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 1rem + .45vw, 1.28rem); line-height: 1.5; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.4rem; margin-top: 1.6rem; }
+.cta {
+  display: inline-flex; align-items: center; gap: .75rem; min-height: 52px; padding: .55rem 1.35rem .55rem .6rem;
+  border-radius: 999px; background: var(--cyan); color: #04131a; text-decoration: none; font-weight: 700; line-height: 1.2;
+  box-shadow: 0 12px 32px -12px rgba(90, 215, 232, .7);
+}
+.cta:hover { background: #82e5f2; }
+.cta-ic { width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; background: #04131a; color: var(--cyan); }
+.cta small { display: block; font-weight: 600; font-size: .8rem; opacity: .8; }
+.stats { margin: 0; color: var(--muted); font-size: .95rem; }
+.stats b { color: var(--ink); }
+.steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.75rem 0 0; padding: 0; }
+.steps li {
+  display: flex; align-items: center; gap: .55rem; padding: .4rem .85rem .4rem .4rem;
+  border: 1px solid var(--line-soft); border-radius: 999px; background: rgba(16, 23, 45, .75); color: var(--muted); font-size: .9rem;
+}
+.steps b { width: 1.65rem; height: 1.65rem; display: grid; place-items: center; border-radius: 50%; background: var(--panel2); color: var(--cyan); font-size: .8rem; border: 1px solid var(--line); }
+
+/* ---------- Units ---------- */
+.units { display: grid; gap: clamp(1.1rem, 3vw, 1.75rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
+.unit {
+  scroll-margin-top: 1rem; padding: clamp(1rem, 2.5vw, 1.6rem);
+  background: rgba(16, 23, 45, .78); border: 1px solid var(--line-soft); border-radius: 18px;
+}
+.unit-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .55rem 1rem; margin-bottom: 1.1rem; }
+.unit-n {
+  padding: .42rem .7rem; border-radius: 999px; white-space: nowrap;
+  color: var(--cyan); background: var(--cyan-soft); border: 1px solid var(--cyan-edge);
+  font: 700 .75rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+}
+.unit h2 { margin: 0; font-size: clamp(1.15rem, 1rem + .65vw, 1.5rem); line-height: 1.25; letter-spacing: -.01em; }
+.unit-c { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.unit.later { background: rgba(16, 23, 45, .42); }
+.unit.later .unit-n { color: var(--dim); background: transparent; border-color: var(--line); }
+.unit.later h2 { color: var(--muted); }
+@media (max-width: 40rem) {
+  .unit-head { grid-template-columns: auto minmax(0, 1fr); }
+  .unit h2 { grid-column: 1 / -1; grid-row: 2; }
+  .unit-c { justify-self: end; }
+}
+
+.cards { list-style: none; display: grid; gap: .75rem; margin: 0; padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.cards li { display: flex; }
+.card {
+  flex: 1; display: flex; align-items: center; gap: .9rem; min-height: 6.25rem; padding: .95rem 1rem;
+  color: var(--ink); text-decoration: none; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px;
+  transition: border-color .15s, background-color .15s, transform .15s;
+}
+a.card:hover { border-color: var(--cyan); background: #1a2548; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { a.card:hover { transform: none; } }
+.card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; font-size: .8rem; line-height: 1.3; }
+.pnum { color: var(--cyan); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.mins { display: inline-flex; align-items: center; gap: .3rem; color: var(--muted); }
+.card-title { font-size: 1.03rem; font-weight: 650; line-height: 1.3; }
+.card-sub { color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.play {
+  flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%;
+  color: #04131a; background: var(--cyan); box-shadow: 0 8px 20px -8px rgba(90, 215, 232, .7);
+}
+.play .ic { margin-left: 2px; }
+.card.soon { background: transparent; border-style: dashed; border-color: var(--line-soft); color: var(--dim); }
+.card.soon .pnum { color: var(--dim); }
+.card.soon .card-title { font-weight: 500; }
+.card.soon .play { color: var(--dim); background: transparent; border: 1px dashed var(--line); box-shadow: none; }
+.card.soon .play .ic { margin-left: 0; }
+.tag { padding: .12rem .55rem; border-radius: 999px; background: rgba(138, 151, 184, .14); color: var(--muted); font-weight: 600; }
+.empty { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 18px; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line-soft); color: var(--dim); font-size: .875rem; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+footer p { margin: 0; }
+.noscript { margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--amber); border-radius: 10px; }
+</style>
+</head>
+<body>
+<header class="hero wrap">
+ <p class="brand">
+  <svg class="ic" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#10172d" stroke="#344264"/><path d="M8 24V8M8 24h16" stroke="#b2bdd9" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M8 24V14l7-4 7 6v8z" fill="rgba(90,215,232,.25)" stroke="#5ad7e8" stroke-width="1.6" stroke-linejoin="round"/><circle cx="22" cy="16" r="2.6" fill="#fbbf24"/></svg>
+  Free video course
+ </p>
+ <h1>Operations Research <span>for Beginners</span></h1>
+ <p class="promise">Learn, step by step, how to turn real decisions into models and find the best plan. No experience needed.</p>
+ <div class="actions">
+  <a class="cta" id="start" href="#" hidden></a>
+  <p class="stats" id="stats"></p>
+ </div>
+ <ol class="steps" aria-label="How it works">
+  <li><b>1</b>Watch a short video</li>
+  <li><b>2</b>Jump to any chapter</li>
+  <li><b>3</b>Practise in the app</li>
+ </ol>
+</header>
+
+<main class="wrap units" id="units" aria-label="Course units">
+ <noscript><p class="noscript">Please turn on JavaScript to see the list of lessons.</p></noscript>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <p><strong>Operations Research for Beginners</strong> · a free video course</p>
+  <p>Videos play from YouTube in privacy-enhanced mode.</p>
+ </div>
+</footer>
+
+<script type="module">
+import DATA from './data.js';
+
+const COURSE = await import('./course.js').then(m => (Array.isArray(m.default) ? m.default : []), () => []);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const partNum = s => { const m = /PART\s*(\d+)/i.exec(String(s || '')); return m ? Number(m[1]) : 0; };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const svg = (d, size) => `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  play: svg('<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>', 18),
+  clock: svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', 14),
+  soon: svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>', 18)
+};
+
+const ids = Object.keys(DATA);
+
+/* Full course from course.js; published lessons come from data.js. */
+let units = COURSE.map(u => ({
+  n: String(u.n ?? ''),
+  title: u.title || '',
+  lessons: (u.chapters || []).flatMap(c => c.lessons || [])
+}));
+/* Safety net: any published lesson missing from course.js is still listed in its unit. */
+const listed = new Set(units.flatMap(u => u.lessons.map(l => l.id)));
+for (const id of ids) {
+  if (listed.has(id)) continue;
+  const d = DATA[id], n = String(d.unit ?? '');
+  let u = units.find(x => x.n === n);
+  if (!u) { u = { n, title: d.unitTitle || '', lessons: [] }; units.push(u); }
+  u.lessons.push({ id, title: d.title, label: d.kicker });
+}
+const num = s => { const x = parseFloat(s); return Number.isFinite(x) ? x : Infinity; };
+units.sort((a, b) => (num(a.n) - num(b.n)) || 0);
+
+let total = 0, ready = 0, first = null;
+const html = units.map(u => {
+  let nb = 0;
+  const cards = u.lessons.map((l, i) => {
+    const part = partNum(l.label) || i + 1;
+    const d = DATA[l.id];
+    total += 1;
+    if (d) {
+      nb += 1; ready += 1;
+      if (!first) first = { id: l.id, unit: u.n, part };
+      const sub = l.title && l.title !== d.title ? `<span class="card-sub">${esc(l.title)}</span>` : '';
+      return `<li><a class="card" href="player.html?s=${encodeURIComponent(l.id)}">` +
+        `<span class="card-main"><span class="card-top"><span class="pnum">Part ${esc(part)}</span>` +
+        (d.minutes ? `<span class="mins">${ICON.clock}${esc(d.minutes)} min</span>` : '') +
+        `</span><span class="card-title">${esc(d.title)}</span>${sub}</span>` +
+        `<span class="play" aria-hidden="true">${ICON.play}</span></a></li>`;
+    }
+    return `<li><div class="card soon"><span class="card-main"><span class="card-top">` +
+      `<span class="pnum">Part ${esc(part)}</span><span class="tag">Coming soon</span></span>` +
+      `<span class="card-title">${esc(l.title)}</span></span>` +
+      `<span class="play" aria-hidden="true">${ICON.soon}</span></div></li>`;
+  }).join('');
+  const count = nb ? `${plural(u.lessons.length, 'part')} · ${nb} ready` : `${plural(u.lessons.length, 'part')} · coming soon`;
+  return `<section class="unit${nb ? '' : ' later'}" id="unit-${esc(u.n)}" aria-labelledby="h-unit-${esc(u.n)}">` +
+    `<div class="unit-head"><span class="unit-n">Unit ${esc(u.n)}</span>` +
+    `<h2 id="h-unit-${esc(u.n)}">${esc(u.title)}</h2><span class="unit-c">${count}</span></div>` +
+    `<ol class="cards">${cards}</ol></section>`;
+}).join('');
+
+const root = document.getElementById('units');
+root.innerHTML = html || '<p class="empty">The first lessons are coming soon.</p>';
+
+document.getElementById('stats').innerHTML = total
+  ? (ready === total ? `All <b>${total}</b> parts are ready` : `<b>${ready}</b> of ${total} parts ready · more coming soon`)
+  : '';
+
+if (first) {
+  const a = document.getElementById('start');
+  a.href = `player.html?s=${encodeURIComponent(first.id)}`;
+  a.innerHTML = `<span class="cta-ic" aria-hidden="true">${ICON.play}</span>` +
+    `<span>Start the course<small>Unit ${esc(first.unit)} · Part ${esc(first.part)}</small></span>`;
+  a.hidden = false;
+}
+
+/* The list is built by JavaScript, so jump to #unit-N after it exists. */
+if (location.hash.length > 1) {
+  let target = null;
+  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { target = null; }
+  if (target) target.scrollIntoView({ block: 'start' });
+}
+</script>
+</body>
+</html>

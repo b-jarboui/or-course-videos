@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+/* Anonymous usage statistics (Microsoft Clarity). Skipped for QA (?qa=1) and local development. */
+(function(c,l,a,r,i,t,y){
+  if(/[?&]qa=1/.test(location.search)||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==="file:")return;
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity", "script", "zrpinyg5z7");
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="A free video lesson with a practice app, from the course Operations Research for Beginners.">
+<title>Lesson · Operations Research for Beginners</title>
+<meta property="og:title" content="Operations Research for Beginners · Free lesson">
+<meta property="og:description" content="A free video lesson with a practice app, from the course Operations Research for Beginners.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://b-jarboui.github.io/or-course-videos/og-cover2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --ink: #eef2ff;
+  --muted: #b2bdd9;
+  --dim: #8a97b8;
+  --cyan: #5ad7e8;
+  --cyan-soft: rgba(90, 215, 232, .12);
+  --cyan-edge: rgba(90, 215, 232, .42);
+  --amber: #fbbf24;
+  --line: #344264;
+  --line-soft: #26314f;
+  --panel: #10172d;
+  --panel2: #151e39;
+  --mono: ui-monospace, Consolas, "Cascadia Mono", Menlo, "Courier New", monospace;
+  --sans: "Segoe UI", Inter, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r: 14px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(70rem 26rem at 50% -9rem, #18245a 0%, rgba(11, 16, 32, 0) 70%) no-repeat, var(--bg);
+  font: 1rem/1.55 var(--sans);
+  overflow-wrap: break-word;
+}
+a { color: var(--cyan); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.pg-wrap { width: min(100%, 68rem); margin-inline: auto; padding-inline: clamp(.75rem, 4vw, 2rem); }
+.pg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pg-skip { position: absolute; left: -999px; top: .5rem; z-index: 100; padding: .6rem 1rem; border-radius: 10px; background: var(--cyan); color: #04131a; font-weight: 700; text-decoration: none; }
+.pg-skip:focus { left: .5rem; }
+.pg-ic { display: inline-block; flex: none; vertical-align: middle; }
+
+/* ---------- Top bar ---------- */
+.pg-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 16, 32, .88);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.pg-bar-in { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3.25rem; }
+.pg-brand { display: flex; align-items: center; gap: .6rem; min-width: 0; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: .975rem; }
+.pg-brand-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-brand:hover .pg-brand-t { color: var(--cyan); }
+.pg-where {
+  flex: none; padding: .38rem .75rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); color: var(--muted); font-size: .8125rem; line-height: 1.2; white-space: nowrap;
+}
+.pg-where b { color: var(--ink); font-weight: 650; }
+@media (max-width: 32rem) { .pg-opt { display: none; } }
+
+/* ---------- Title block ---------- */
+.pg-head { padding: clamp(1.25rem, 4vw, 2.25rem) 0 clamp(1rem, 2.5vw, 1.4rem); }
+.pg-badge {
+  display: inline-block; margin: 0; padding: .32rem .75rem; border-radius: 999px;
+  color: var(--cyan); background: var(--cyan-soft); border: 1px solid var(--cyan-edge);
+  font: 700 .75rem/1.2 var(--sans); letter-spacing: .1em;
+}
+.pg-title {
+  margin: .7rem 0 .6rem; color: var(--ink);
+  font-size: clamp(1.55rem, 1.05rem + 2.3vw, 2.5rem); line-height: 1.15; font-weight: 700;
+  letter-spacing: -.015em; text-wrap: balance;
+}
+.pg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.25rem; margin: 0; color: var(--muted); font-size: .975rem; }
+.pg-meta a, .pg-meta span.pg-m { display: inline-flex; align-items: center; gap: .45rem; }
+.pg-meta a { color: var(--muted); text-decoration: none; min-height: 32px; }
+.pg-meta a:hover { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.pg-meta .pg-ic { color: var(--cyan); }
+
+/* ---------- Video ---------- */
+.pg-video {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; margin-inline: auto;
+  max-width: calc((100vh - 5rem) * 16 / 9);
+  background: #000; border-radius: var(--r); overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 60px -24px rgba(0, 0, 0, .9), 0 0 90px -40px rgba(90, 215, 232, .35);
+  scroll-margin-top: 4.25rem;
+}
+@supports (height: 100svh) { .pg-video { max-width: calc((100svh - 5rem) * 16 / 9); } }
+@supports not (aspect-ratio: 16 / 9) { .pg-video { height: 0; padding-top: 56.25%; } }
+.pg-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pg-video-msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: .95rem; }
+
+/* ---------- Chapters ---------- */
+.pg-sec { margin-top: clamp(1.25rem, 3vw, 1.75rem); }
+.pg-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin-bottom: .7rem; }
+.pg-h2 { margin: 0; color: var(--ink); font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
+.pg-hint { margin: 0; color: var(--muted); font-size: .92rem; }
+.pg-chaps { list-style: none; margin: 0; padding: .35rem; background: var(--panel); border: 1px solid var(--line-soft); border-radius: var(--r); }
+@media (min-width: 50rem) { .pg-chaps { columns: 2; column-gap: .35rem; } }
+.pg-chaps li { break-inside: avoid; margin: 0; }
+.pg-ch {
+  display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) 2rem; align-items: center; gap: .75rem;
+  width: 100%; min-height: 50px; margin: 0; padding: .5rem .6rem;
+  color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 10px; box-shadow: none;
+  font: inherit; font-size: 1rem; text-align: left; text-transform: none; letter-spacing: normal; cursor: pointer;
+}
+.pg-ch:hover { background: var(--panel2); border-color: var(--line); }
+.pg-ch-t {
+  padding: .34rem .4rem; border-radius: 7px; text-align: center;
+  color: var(--cyan); background: var(--cyan-soft);
+  font: 650 .875rem/1 var(--mono); font-variant-numeric: tabular-nums;
+}
+.pg-ch-n { font-weight: 550; line-height: 1.35; }
+.pg-ch-go { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; color: var(--cyan); opacity: 0; }
+.pg-ch:hover .pg-ch-go, .pg-ch:focus-visible .pg-ch-go { opacity: 1; }
+@media (hover: none) { .pg-ch-go { opacity: .65; } }
+.pg-ch[aria-current="true"] { background: rgba(90, 215, 232, .1); border-color: var(--cyan-edge); }
+.pg-ch[aria-current="true"] .pg-ch-t { color: #04131a; background: var(--cyan); }
+.pg-ch[aria-current="true"] .pg-ch-go { opacity: 1; color: #04131a; background: var(--cyan); }
+
+/* ---------- Previous / next ---------- */
+.pg-pn { display: grid; gap: .75rem; margin: clamp(1.25rem, 3vw, 1.75rem) 0 clamp(2rem, 5vw, 3rem); }
+@media (min-width: 42rem) { .pg-pn { grid-template-columns: 1fr 1fr; } }
+.pg-pn-card {
+  display: flex; align-items: center; gap: .9rem; min-height: 4.75rem; padding: .85rem 1rem;
+  color: var(--ink); text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r);
+}
+.pg-pn-card.pg-next { flex-direction: row-reverse; text-align: right; }
+.pg-pn-ic { flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; color: var(--cyan); background: var(--panel2); border: 1px solid var(--line); }
+.pg-pn-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .15rem; }
+.pg-pn-dir { color: var(--cyan); font: 700 .75rem/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.pg-pn-title { font-weight: 620; line-height: 1.3; }
+.pg-pn-pos { color: var(--muted); font-size: .85rem; }
+a.pg-pn-card:hover { border-color: var(--cyan); background: var(--panel2); }
+a.pg-pn-card.pg-next { background: linear-gradient(135deg, rgba(90, 215, 232, .14), rgba(90, 215, 232, .04)); border-color: var(--cyan-edge); }
+a.pg-pn-card.pg-next .pg-pn-ic { color: #04131a; background: var(--cyan); border-color: var(--cyan); }
+a.pg-pn-card.pg-next:hover { border-color: var(--cyan); }
+.pg-pn-card.pg-off { background: transparent; border-style: dashed; border-color: var(--line-soft); color: var(--dim); cursor: default; }
+.pg-pn-card.pg-off .pg-pn-dir, .pg-pn-card.pg-off .pg-pn-ic, .pg-pn-card.pg-off .pg-pn-pos { color: var(--dim); }
+.pg-pn-card.pg-off .pg-pn-ic { background: transparent; border-color: var(--line-soft); }
+.pg-pn-card.pg-off .pg-pn-title { font-weight: 500; }
+
+/* ---------- Try it yourself ---------- */
+.pg-try {
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, #111a36 0%, rgba(11, 16, 32, 0) 22rem), var(--bg);
+  padding: clamp(1.75rem, 5vw, 3rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+.pg-try-head { display: flex; align-items: flex-start; gap: .9rem; margin-bottom: 1.1rem; }
+.pg-try-ic { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 12px; color: #1a1200; background: var(--amber); box-shadow: 0 8px 24px -10px rgba(251, 191, 36, .7); }
+.pg-eyebrow { margin: 0; color: var(--amber); font: 700 .75rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.pg-try-h { margin: .15rem 0 .3rem; color: var(--ink); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); line-height: 1.2; font-weight: 700; }
+.pg-lead { margin: 0; max-width: 62ch; color: var(--muted); }
+.pg-simcard {
+  background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--r) + 2px);
+  padding: clamp(.5rem, 2.5vw, 1.5rem);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
+}
+#pg-sim { min-width: 0; overflow-x: auto; }
+.pg-loading, .pg-soon { margin: 0; padding: 2.5rem 1rem; text-align: center; color: var(--muted); }
+.pg-soon strong { display: block; margin-bottom: .3rem; color: var(--ink); font-size: 1.15rem; }
+
+/* ---------- Footer ---------- */
+.pg-foot { border-top: 1px solid var(--line-soft); color: var(--dim); font-size: .875rem; }
+.pg-foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+.pg-foot p { margin: 0; }
+.pg-foot a { color: var(--muted); }
+.pg-foot a:hover { color: var(--cyan); }
+.pg-noscript { margin: 1rem 0; padding: 1rem; border: 1px solid var(--amber); border-radius: 10px; color: var(--ink); }
+</style>
+</head>
+<body>
+<a class="pg-skip" href="#pg-main">Skip to the lesson</a>
+
+<header class="pg-bar">
+ <div class="pg-wrap pg-bar-in">
+  <a class="pg-brand" href="./index.html" title="All parts of the course">
+   <svg class="pg-ic" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#10172d" stroke="#344264"/><path d="M8 24V8M8 24h16" stroke="#b2bdd9" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M8 24V14l7-4 7 6v8z" fill="rgba(90,215,232,.25)" stroke="#5ad7e8" stroke-width="1.6" stroke-linejoin="round"/><circle cx="22" cy="16" r="2.6" fill="#fbbf24"/></svg>
+   <span class="pg-brand-t">Operations Research<span class="pg-opt"> for Beginners</span></span>
+  </a>
+  <span class="pg-where" id="pg-where"></span>
+ </div>
+</header>
+
+<main id="pg-main">
+ <div class="pg-wrap">
+  <noscript><p class="pg-noscript">Please turn on JavaScript to watch this lesson.</p></noscript>
+
+  <section class="pg-head" aria-labelledby="pg-title">
+   <p class="pg-badge" id="pg-badge">LESSON</p>
+   <h1 class="pg-title" id="pg-title">Loading the lesson…</h1>
+   <p class="pg-meta" id="pg-meta"></p>
+  </section>
+
+  <div class="pg-video" id="pg-video"><span class="pg-video-msg">Loading the video…</span></div>
+
+  <section class="pg-sec" id="pg-chapters" aria-labelledby="pg-chap-h">
+   <div class="pg-sec-head">
+    <h2 class="pg-h2" id="pg-chap-h">In this lesson</h2>
+    <p class="pg-hint" id="pg-chap-hint">Tap a chapter to play the video from there.</p>
+   </div>
+   <ol class="pg-chaps" id="pg-chap-list"></ol>
+   <p class="pg-sr" id="pg-live" aria-live="polite"></p>
+  </section>
+
+  <nav class="pg-pn" id="pg-pn" aria-label="Previous and next part"></nav>
+ </div>
+
+ <section class="pg-try" id="pg-try" aria-labelledby="pg-try-h">
+  <div class="pg-wrap">
+   <div class="pg-try-head">
+    <span class="pg-try-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>
+    <div>
+     <p class="pg-eyebrow" id="pg-try-pos">Practice</p>
+     <h2 class="pg-try-h" id="pg-try-h">Try it yourself</h2>
+     <p class="pg-lead" id="pg-try-lead">Practise what you just watched with the app below. Take your time: you cannot break anything.</p>
+    </div>
+   </div>
+   <div class="pg-simcard"><div id="pg-sim"><p class="pg-loading">Loading the practice app…</p></div></div>
+  </div>
+ </section>
+</main>
+
+<footer class="pg-foot">
+ <div class="pg-wrap pg-foot-in">
+  <p><strong>Operations Research for Beginners</strong> · a free video course</p>
+  <p><a href="./index.html">All parts of the course</a> · Videos play from YouTube in privacy-enhanced mode.</p>
+ </div>
+</footer>
+
+<script type="module">
+import DATA from './data.js';
+
+const COURSE = await import('./course.js').then(m => (Array.isArray(m.default) ? m.default : []), () => []);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const partNum = s => { const m = /PART\s*(\d+)/i.exec(String(s || '')); return m ? Number(m[1]) : 0; };
+const pad = n => String(n).padStart(2, '0');
+const fmt = t => {
+  t = Math.max(0, Math.floor(Number(t) || 0));
+  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+};
+const svg = (d, size = 18, extra = '') => `<svg class="pg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" ${extra}>${d}</svg>`;
+const ICON = {
+  play: svg('<path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor"/>', 16),
+  left: svg('<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>', 20),
+  right: svg('<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>', 20),
+  clock: svg('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+  book: svg('<path d="M3.5 5.5h5.5a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2.5h-6zM20.5 5.5H15a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2.5h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>')
+};
+
+/* Full course list (also lists parts that are not published yet). */
+const ids = Object.keys(DATA);
+const flat = [];
+for (const u of COURSE) {
+  let i = 0;
+  for (const c of u.chapters || []) for (const l of c.lessons || []) {
+    i += 1;
+    flat.push({ id: l.id, title: l.title || '', unit: String(u.n ?? ''), unitTitle: u.title || '', part: partNum(l.label) || i });
+  }
+}
+
+function info(id) {
+  const d = DATA[id], c = flat.find(l => l.id === id);
+  const unit = String(d?.unit ?? c?.unit ?? '');
+  const part = partNum(d?.kicker) || c?.part ||
+    (ids.filter(k => String(DATA[k].unit ?? '') === unit).indexOf(id) + 1) || 0;
+  return { unit, part, unitTitle: d?.unitTitle || c?.unitTitle || '', title: d?.title || c?.title || '' };
+}
+const posText = i => [i.unit && `Unit ${i.unit}`, i.part && `Part ${i.part}`].filter(Boolean).join(' · ');
+
+if (!ids.length) {
+  $('pg-title').textContent = 'No lessons are published yet';
+  $('pg-badge').hidden = true;
+  $('pg-video').hidden = true;
+  $('pg-chapters').hidden = true;
+  $('pg-pn').hidden = true;
+  $('pg-try').hidden = true;
+} else {
+  const q = new URLSearchParams(location.search).get('s');
+  const id = ids.includes(q) ? q : ids[0];
+  const D = DATA[id];
+  const I = info(id);
+  const M = Number(D.parts) || flat.filter(l => l.unit === I.unit).length || 0;
+  const pos = posText(I);
+
+  /* 1 + 2. Where am I, and what is this lesson */
+  document.title = `${D.title} · ${pos} · Operations Research for Beginners`;
+  $('pg-where').innerHTML =
+    (I.unit ? `Unit ${esc(I.unit)}` : '') +
+    (I.part ? `${I.unit ? ' · ' : ''}<b>Part ${esc(I.part)}</b>${M ? ` of ${esc(M)}` : ''}` : '');
+  $('pg-badge').textContent = pos.toUpperCase() || 'LESSON';
+  $('pg-title').textContent = D.title;
+  $('pg-meta').innerHTML =
+    `<a href="./index.html#unit-${encodeURIComponent(I.unit)}">${ICON.book}<span>Unit ${esc(I.unit)}${I.unitTitle ? ` · ${esc(I.unitTitle)}` : ''}</span></a>` +
+    (D.minutes ? `<span class="pg-m">${ICON.clock}<span>${esc(D.minutes)} min</span></span>` : '');
+
+  /* 3. The video (privacy-enhanced YouTube embed) */
+  const video = $('pg-video');
+  const setVideo = (start, autoplay) => {
+    const p = new URLSearchParams({ rel: '0', playsinline: '1' });
+    if (start > 0) p.set('start', String(Math.floor(start)));
+    if (autoplay) p.set('autoplay', '1');
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(D.yt)}?${p}`;
+    f.title = `Video: ${D.title}`;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    video.replaceChildren(f);
+  };
+  setVideo(0, false);
+
+  /* 4. Chapters: click = play the video from that time */
+  const chs = (D.chapters || []).filter(c => Number.isFinite(Number(c.t))).sort((a, b) => a.t - b.t);
+  if (chs.length) {
+    $('pg-chap-hint').textContent = `${chs.length} chapters · Tap one to play the video from there.`;
+    const list = $('pg-chap-list');
+    list.innerHTML = chs.map(c =>
+      `<li><button type="button" class="pg-ch" data-t="${Number(c.t)}">` +
+      `<span class="pg-ch-t">${fmt(c.t)}</span><span class="pg-ch-n">${esc(c.title)}</span>` +
+      `<span class="pg-ch-go" aria-hidden="true">${ICON.play}</span></button></li>`).join('');
+    list.addEventListener('click', e => {
+      const b = e.target.closest('button.pg-ch');
+      if (!b) return;
+      const t = Number(b.dataset.t) || 0;
+      list.querySelectorAll('.pg-ch[aria-current]').forEach(x => x.removeAttribute('aria-current'));
+      b.setAttribute('aria-current', 'true');
+      setVideo(t, true);
+      $('pg-live').textContent = `Playing from ${fmt(t)}: ${b.querySelector('.pg-ch-n').textContent}`;
+      const r = video.getBoundingClientRect();
+      const barH = document.querySelector('.pg-bar').offsetHeight;
+      if (r.top < barH || r.bottom > innerHeight) {
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        video.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  } else {
+    $('pg-chapters').hidden = true;
+  }
+
+  /* 5. Previous part / Next part */
+  const k = ids.indexOf(id);
+  const card = (dir, { href, title, pos: p, off }) => {
+    const tag = off ? 'div' : 'a';
+    const attrs = off ? ' aria-disabled="true"' : ` href="${href}"`;
+    return `<${tag} class="pg-pn-card pg-${dir}${off ? ' pg-off' : ''}"${attrs}>` +
+      `<span class="pg-pn-ic" aria-hidden="true">${dir === 'prev' ? ICON.left : ICON.right}</span>` +
+      `<span class="pg-pn-txt"><span class="pg-pn-dir">${dir === 'prev' ? 'Previous part' : 'Next part'}</span>` +
+      `<span class="pg-pn-title">${esc(title)}</span>${p ? `<span class="pg-pn-pos">${esc(p)}</span>` : ''}</span></${tag}>`;
+  };
+  const link = n => ({ href: `player.html?s=${encodeURIComponent(n)}`, title: DATA[n].title, pos: posText(info(n)) });
+  const prevId = ids[k - 1], nextId = ids[k + 1];
+  let next;
+  if (nextId) next = link(nextId);
+  else {
+    const fi = flat.findIndex(l => l.id === id);
+    const up = fi >= 0 ? flat[fi + 1] : null;
+    next = up
+      ? { off: true, title: `Coming soon: ${up.title}`, pos: posText(up) }
+      : { off: true, title: 'This is the last part for now. Well done!' };
+  }
+  $('pg-pn').innerHTML =
+    card('prev', prevId ? link(prevId) : { off: true, title: 'This is the first part.' }) +
+    card('next', next);
+
+  /* 6. Try it yourself */
+  $('pg-try-pos').textContent = `Practice · ${pos}`;
+  const root = $('pg-sim');
+  if (!D.sim) {
+    $('pg-try-lead').textContent = 'The practice app for this part is not ready yet. Watch the video and come back later.';
+    root.innerHTML = '<p class="pg-soon"><strong>Practice app coming soon</strong>We are building it now.</p>';
+  } else {
+    try {
+      const kit = await import('./sim/kit.js');
+      if (!document.getElementById('pg-kit-css')) {
+        const st = document.createElement('style');
+        st.id = 'pg-kit-css';
+        st.textContent = kit.CSS || '';
+        document.head.append(st);
+      }
+      const mod = await import(`./sim/${encodeURIComponent(id)}.js`);
+      root.replaceChildren();
+      const cleanup = mod.default(root, kit);
+      if (typeof cleanup === 'function') {
+        addEventListener('pagehide', e => { if (!e.persisted) { try { cleanup(); } catch (_) { /* ignore */ } } });
+      }
+    } catch (err) {
+      console.error(err);
+      root.innerHTML = '<p class="pg-soon"><strong>The practice app could not load</strong>Please check your connection and reload the page.</p>';
+    }
+  }
+}
+</script>
+</body>
+</html>
